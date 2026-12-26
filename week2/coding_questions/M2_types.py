@@ -10,20 +10,17 @@ y_cls = (X[:, 0] > X[:, 1]).astype(int)
 # Easy
 def regression(X, y):
     """Return a fitted regression model"""
-    # TODO
-    raise NotImplementedError
+    return LinearRegression().fit(X, y)
 
 # Easy
 def classification(X, y):
     """Return a fitted classifier"""
-    # TODO
-    raise NotImplementedError
+    return LogisticRegression().fit(X, y)
 
 # Medium
 def clustering(X):
     """Return 3 cluster labels without using y"""
-    # TODO
-    raise NotImplementedError
+    return KMeans(n_clusters=3, n_init=10, random_state=0).fit_predict(X)
 
 if __name__ == "__main__":
     assert regression(X, y_num).score(X, y_num) > 0.99

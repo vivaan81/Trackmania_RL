@@ -9,20 +9,17 @@ X = np.c_[r.uniform(0, 300, 200), r.uniform(-1, 1, 200)]
 # Easy
 def scale(X):
     """Standardize each column"""
-    # TODO
-    raise NotImplementedError
+    return StandardScaler().fit_transform(X)
 
 # Medium
 def cluster(X, k):
     """Scale, then return K-means labels"""
-    # TODO
-    raise NotImplementedError
+    return KMeans(n_clusters=k, n_init=10, random_state=0).fit_predict(scale(X))
 
 # Hard
 def reduce(X):
     """Scale, then reduce to 1 dimension with PCA"""
-    # TODO
-    raise NotImplementedError
+    return PCA(n_components=1).fit_transform(scale(X))
 
 if __name__ == "__main__":
     assert np.allclose(scale(X).std(0), 1)

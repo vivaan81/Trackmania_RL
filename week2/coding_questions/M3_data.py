@@ -8,20 +8,21 @@ df.loc[:4, 'speed'] = np.nan
 # Easy
 def count_missing(df):
     """Total number of missing values"""
-    # TODO
-    raise NotImplementedError
+    return int(df.isna().sum().sum())
 
 # Medium
 def encode(df):
     """One-hot encode 'surface', return a new DataFrame"""
-    # TODO
-    raise NotImplementedError
+    return pd.get_dummies(df, columns=['surface'], dtype=int)
 
 # Hard
 def split_fill(df):
     """Split 80/20 in order, fill missing speed in both with the TRAIN median. Return train, test"""
-    # TODO
-    raise NotImplementedError
+    train, test = df.iloc[:80].copy(), df.iloc[80:].copy()
+    median = train.speed.median()
+    train['speed'] = train.speed.fillna(median)
+    test['speed'] = test.speed.fillna(median)
+    return train, test
 
 if __name__ == "__main__":
     assert count_missing(df) == 5

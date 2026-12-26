@@ -11,14 +11,13 @@ y = np.sin(3*X[:, 0]) + r.normal(0, 0.2, 30)
 # Medium
 def model(degree):
     """Pipeline: polynomial features then linear regression"""
-    # TODO
-    raise NotImplementedError
+    return make_pipeline(PolynomialFeatures(degree), LinearRegression())
 
 # Hard
 def cv_mse(degree, X, y):
     """Mean 5-fold cross-validation MSE"""
-    # TODO
-    raise NotImplementedError
+    scores = cross_val_score(model(degree), X, y, cv=5, scoring='neg_mean_squared_error')
+    return -scores.mean()
 
 if __name__ == "__main__":
     for d in (1, 3, 15):

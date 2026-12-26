@@ -9,20 +9,17 @@ y = 80*X[:, 0]**2 + r.normal(0, 2, 200)
 # Easy
 def fit_line(X, y):
     """Return a fitted LinearRegression"""
-    # TODO
-    raise NotImplementedError
+    return LinearRegression().fit(X, y)
 
 # Medium
 def error(model, X, y):
     """Mean squared error"""
-    # TODO
-    raise NotImplementedError
+    return mean_squared_error(y, model.predict(X))
 
 # Hard
 def add_square(X):
     """Return columns [x, x squared] to fix underfitting"""
-    # TODO
-    raise NotImplementedError
+    return np.column_stack([X, X ** 2])
 
 if __name__ == "__main__":
     a = error(fit_line(X, y), X, y)
